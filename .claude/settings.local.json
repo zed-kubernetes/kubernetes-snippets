@@ -5,7 +5,10 @@
       "WebFetch(domain:raw.githubusercontent.com)",
       "Bash(python3 -m json.tool /Users/rajeev/repos/zed-kubernetes/snippets/kubernetes.json)",
       "Bash(python3:*)",
-      "Bash(kubectl api-resources:*)"
+      "Bash(kubectl api-resources:*)",
+      "WebSearch",
+      "WebFetch(domain:zed.dev)",
+      "WebFetch(domain:github.com)"
     ]
   }
 }
