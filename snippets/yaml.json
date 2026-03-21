@@ -1,9 +1,9 @@
 {
   "Kubernetes Deployment": {
-    "prefix": "k8s-deploy",
+    "prefix": "k8sdeploy",
     "description": "Production Deployment with rolling update strategy, probes, resource limits, pod anti-affinity, tolerations, and security context.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: apps/v1",
       "kind: Deployment",
       "metadata:",
@@ -121,10 +121,10 @@
     ]
   },
   "Kubernetes StatefulSet": {
-    "prefix": ["k8s-statefulset", "k8s-sts"],
+    "prefix": ["k8sstatefulset", "k8ssts"],
     "description": "Production StatefulSet with headless service reference, volumeClaimTemplates, ordered rolling updates, probes, and security context.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: apps/v1",
       "kind: StatefulSet",
       "metadata:",
@@ -221,10 +221,10 @@
     ]
   },
   "Kubernetes DaemonSet": {
-    "prefix": ["k8s-daemonset", "k8s-ds"],
+    "prefix": ["k8sdaemonset", "k8sds"],
     "description": "Production DaemonSet with rolling update strategy, tolerations for all nodes, resource limits, and security context.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: apps/v1",
       "kind: DaemonSet",
       "metadata:",
@@ -313,10 +313,10 @@
     ]
   },
   "Kubernetes Job": {
-    "prefix": "k8s-job",
+    "prefix": "k8sjob",
     "description": "Batch Job with completions, parallelism, backoffLimit, activeDeadlineSeconds, and TTL cleanup.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: batch/v1",
       "kind: Job",
       "metadata:",
@@ -375,10 +375,10 @@
     ]
   },
   "Kubernetes CronJob": {
-    "prefix": ["k8s-cronjob", "k8s-cj"],
+    "prefix": ["k8scronjob", "k8scj"],
     "description": "CronJob with schedule, concurrencyPolicy, history limits, and embedded Job template with security best practices.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: batch/v1",
       "kind: CronJob",
       "metadata:",
@@ -443,10 +443,10 @@
     ]
   },
   "Kubernetes ClusterIP Service": {
-    "prefix": ["k8s-svc", "k8s-svc-clusterip"],
+    "prefix": ["k8ssvc", "k8ssvcclusterip"],
     "description": "Standard internal ClusterIP Service with named port and protocol.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: Service",
       "metadata:",
@@ -468,10 +468,10 @@
     ]
   },
   "Kubernetes NodePort Service": {
-    "prefix": "k8s-svc-nodeport",
+    "prefix": "k8ssvcnodeport",
     "description": "NodePort Service exposing a port on every node in the 30000-32767 range.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: Service",
       "metadata:",
@@ -494,10 +494,10 @@
     ]
   },
   "Kubernetes LoadBalancer Service": {
-    "prefix": "k8s-svc-lb",
+    "prefix": "k8ssvclb",
     "description": "LoadBalancer Service with source IP preservation and optional CIDR restrictions.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: Service",
       "metadata:",
@@ -528,10 +528,10 @@
     ]
   },
   "Kubernetes Headless Service": {
-    "prefix": "k8s-svc-headless",
+    "prefix": "k8ssvcheadless",
     "description": "Headless Service (clusterIP: None) for StatefulSets, enabling per-pod DNS records.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: Service",
       "metadata:",
@@ -553,10 +553,10 @@
     ]
   },
   "Kubernetes Ingress": {
-    "prefix": ["k8s-ingress", "k8s-ing"],
+    "prefix": ["k8singress", "k8sing"],
     "description": "NGINX Ingress with TLS termination, HTTP-to-HTTPS redirect, and path-based routing.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: networking.k8s.io/v1",
       "kind: Ingress",
       "metadata:",
@@ -592,10 +592,10 @@
     ]
   },
   "Kubernetes NetworkPolicy": {
-    "prefix": "k8s-netpol",
+    "prefix": "k8snetpol",
     "description": "NetworkPolicy with explicit ingress (from app pods) and egress (DNS + HTTPS) rules — default-deny pattern.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: networking.k8s.io/v1",
       "kind: NetworkPolicy",
       "metadata:",
@@ -634,10 +634,10 @@
     ]
   },
   "Kubernetes ConfigMap": {
-    "prefix": ["k8s-configmap", "k8s-cm"],
+    "prefix": ["k8sconfigmap", "k8scm"],
     "description": "ConfigMap with key-value env var entries and a multi-line file entry for volume mounting.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: ConfigMap",
       "metadata:",
@@ -654,10 +654,10 @@
     ]
   },
   "Kubernetes Secret (Opaque)": {
-    "prefix": "k8s-secret",
+    "prefix": "k8ssecret",
     "description": "Opaque Secret using stringData so values do not need to be base64-encoded manually.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: Secret",
       "metadata:",
@@ -673,10 +673,10 @@
     ]
   },
   "Kubernetes Secret (docker-registry)": {
-    "prefix": "k8s-secret-registry",
+    "prefix": "k8ssecretregistry",
     "description": "Image pull Secret of type kubernetes.io/dockerconfigjson for authenticating to a private registry.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: Secret",
       "metadata:",
@@ -698,10 +698,10 @@
     ]
   },
   "Kubernetes PersistentVolume": {
-    "prefix": "k8s-pv",
+    "prefix": "k8spv",
     "description": "PersistentVolume with hostPath backend, Retain reclaim policy, and node affinity.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: PersistentVolume",
       "metadata:",
@@ -731,10 +731,10 @@
     ]
   },
   "Kubernetes PersistentVolumeClaim": {
-    "prefix": "k8s-pvc",
+    "prefix": "k8spvc",
     "description": "PersistentVolumeClaim for dynamic provisioning against a named StorageClass.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: PersistentVolumeClaim",
       "metadata:",
@@ -754,10 +754,10 @@
     ]
   },
   "Kubernetes StorageClass": {
-    "prefix": ["k8s-storageclass", "k8s-sc"],
+    "prefix": ["k8sstorageclass", "k8ssc"],
     "description": "StorageClass with WaitForFirstConsumer binding, volume expansion enabled, and Retain reclaim policy.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: storage.k8s.io/v1",
       "kind: StorageClass",
       "metadata:",
@@ -776,10 +776,10 @@
     ]
   },
   "Kubernetes Namespace": {
-    "prefix": ["k8s-namespace", "k8s-ns"],
+    "prefix": ["k8snamespace", "k8sns"],
     "description": "Namespace with recommended labels for tooling compatibility and resource tracking.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: Namespace",
       "metadata:",
@@ -793,10 +793,10 @@
     ]
   },
   "Kubernetes ServiceAccount": {
-    "prefix": ["k8s-serviceaccount", "k8s-sa"],
+    "prefix": ["k8sserviceaccount", "k8ssa"],
     "description": "ServiceAccount with automatic token mounting disabled and an optional image pull secret.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: ServiceAccount",
       "metadata:",
@@ -811,10 +811,10 @@
     ]
   },
   "Kubernetes Role": {
-    "prefix": "k8s-role",
+    "prefix": "k8srole",
     "description": "Namespaced Role granting read access to pods and logs.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: rbac.authorization.k8s.io/v1",
       "kind: Role",
       "metadata:",
@@ -845,10 +845,10 @@
     ]
   },
   "Kubernetes RoleBinding": {
-    "prefix": "k8s-rolebinding",
+    "prefix": "k8srolebinding",
     "description": "RoleBinding attaching a Role to a ServiceAccount in the same namespace.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: rbac.authorization.k8s.io/v1",
       "kind: RoleBinding",
       "metadata:",
@@ -868,10 +868,10 @@
     ]
   },
   "Kubernetes ClusterRole": {
-    "prefix": "k8s-clusterrole",
+    "prefix": "k8sclusterrole",
     "description": "ClusterRole granting read access to cluster-scoped and namespaced resources.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: rbac.authorization.k8s.io/v1",
       "kind: ClusterRole",
       "metadata:",
@@ -909,10 +909,10 @@
     ]
   },
   "Kubernetes ClusterRoleBinding": {
-    "prefix": "k8s-clusterrolebinding",
+    "prefix": "k8sclusterrolebinding",
     "description": "ClusterRoleBinding attaching a ClusterRole to a ServiceAccount.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: rbac.authorization.k8s.io/v1",
       "kind: ClusterRoleBinding",
       "metadata:",
@@ -931,10 +931,10 @@
     ]
   },
   "Kubernetes HorizontalPodAutoscaler": {
-    "prefix": "k8s-hpa",
+    "prefix": "k8shpa",
     "description": "HPA v2 scaling on CPU and memory utilization with conservative scale-down behavior.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: autoscaling/v2",
       "kind: HorizontalPodAutoscaler",
       "metadata:",
@@ -984,10 +984,10 @@
     ]
   },
   "Kubernetes PodDisruptionBudget": {
-    "prefix": "k8s-pdb",
+    "prefix": "k8spdb",
     "description": "PodDisruptionBudget ensuring minimum availability during voluntary disruptions.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: policy/v1",
       "kind: PodDisruptionBudget",
       "metadata:",
@@ -1005,10 +1005,10 @@
     ]
   },
   "Kubernetes ResourceQuota": {
-    "prefix": "k8s-resourcequota",
+    "prefix": "k8sresourcequota",
     "description": "ResourceQuota capping compute resources, object counts, and storage for a namespace.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: ResourceQuota",
       "metadata:",
@@ -1030,10 +1030,10 @@
     ]
   },
   "Kubernetes LimitRange": {
-    "prefix": "k8s-limitrange",
+    "prefix": "k8slimitrange",
     "description": "LimitRange setting default requests/limits and min/max bounds for Containers and PVCs in a namespace.",
     "body": [
-      "# yaml-language-server: $schema=kubernetes",
+      "# yaml-language-server: \\$schema=kubernetes",
       "apiVersion: v1",
       "kind: LimitRange",
       "metadata:",
