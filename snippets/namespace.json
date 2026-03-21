@@ -1,6 +1,6 @@
 {
   "Kubernetes Namespace": {
-    "prefix": "k8s-namespace",
+    "prefix": ["k8s-namespace", "k8s-ns"],
     "description": "Namespace with recommended labels for tooling compatibility and resource tracking.",
     "body": [
       "# yaml-language-server: $schema=kubernetes",

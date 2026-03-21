@@ -122,7 +122,7 @@
     "scope": "YAML"
   },
   "Kubernetes StatefulSet": {
-    "prefix": "k8s-statefulset",
+    "prefix": ["k8s-statefulset", "k8s-sts"],
     "description": "Production StatefulSet with headless service reference, volumeClaimTemplates, ordered rolling updates, probes, and security context.",
     "body": [
       "# yaml-language-server: $schema=kubernetes",
@@ -223,7 +223,7 @@
     "scope": "YAML"
   },
   "Kubernetes DaemonSet": {
-    "prefix": "k8s-daemonset",
+    "prefix": ["k8s-daemonset", "k8s-ds"],
     "description": "Production DaemonSet with rolling update strategy, tolerations for all nodes, resource limits, and security context.",
     "body": [
       "# yaml-language-server: $schema=kubernetes",
@@ -379,7 +379,7 @@
     "scope": "YAML"
   },
   "Kubernetes CronJob": {
-    "prefix": "k8s-cronjob",
+    "prefix": ["k8s-cronjob", "k8s-cj"],
     "description": "CronJob with schedule, concurrencyPolicy, history limits, and embedded Job template with security best practices.",
     "body": [
       "# yaml-language-server: $schema=kubernetes",

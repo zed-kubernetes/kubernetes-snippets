@@ -114,7 +114,7 @@
     "scope": "YAML"
   },
   "Kubernetes Ingress": {
-    "prefix": "k8s-ingress",
+    "prefix": ["k8s-ingress", "k8s-ing"],
     "description": "NGINX Ingress with TLS termination, HTTP-to-HTTPS redirect, and path-based routing.",
     "body": [
       "# yaml-language-server: $schema=kubernetes",

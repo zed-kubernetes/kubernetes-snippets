@@ -4,7 +4,8 @@
       "Bash(curl -s https://raw.githubusercontent.com/ipedrazas/kubernetes-snippets/master/snippets/kubernetes.json)",
       "WebFetch(domain:raw.githubusercontent.com)",
       "Bash(python3 -m json.tool /Users/rajeev/repos/zed-kubernetes/snippets/kubernetes.json)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "Bash(kubectl api-resources:*)"
     ]
   }
 }

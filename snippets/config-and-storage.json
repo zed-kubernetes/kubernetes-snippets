@@ -1,6 +1,6 @@
 {
   "Kubernetes ConfigMap": {
-    "prefix": "k8s-configmap",
+    "prefix": ["k8s-configmap", "k8s-cm"],
     "description": "ConfigMap with key-value env var entries and a multi-line file entry for volume mounting.",
     "body": [
       "# yaml-language-server: $schema=kubernetes",
@@ -125,7 +125,7 @@
     "scope": "YAML"
   },
   "Kubernetes StorageClass": {
-    "prefix": "k8s-storageclass",
+    "prefix": ["k8s-storageclass", "k8s-sc"],
     "description": "StorageClass with WaitForFirstConsumer binding, volume expansion enabled, and Retain reclaim policy.",
     "body": [
       "# yaml-language-server: $schema=kubernetes",

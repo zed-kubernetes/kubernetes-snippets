@@ -1,6 +1,6 @@
 {
   "Kubernetes ServiceAccount": {
-    "prefix": "k8s-serviceaccount",
+    "prefix": ["k8s-serviceaccount", "k8s-sa"],
     "description": "ServiceAccount with automatic token mounting disabled and an optional image pull secret.",
     "body": [
       "# yaml-language-server: $schema=kubernetes",
