@@ -121,7 +121,7 @@
     ]
   },
   "Kubernetes StatefulSet": {
-    "prefix": ["k8sstatefulset", "k8ssts"],
+    "prefix": ["k8sstatefulset"],
     "description": "Production StatefulSet with headless service reference, volumeClaimTemplates, ordered rolling updates, probes, and security context.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",
@@ -221,7 +221,7 @@
     ]
   },
   "Kubernetes DaemonSet": {
-    "prefix": ["k8sdaemonset", "k8sds"],
+    "prefix": ["k8sdaemonset"],
     "description": "Production DaemonSet with rolling update strategy, tolerations for all nodes, resource limits, and security context.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",
@@ -375,7 +375,7 @@
     ]
   },
   "Kubernetes CronJob": {
-    "prefix": ["k8scronjob", "k8scj"],
+    "prefix": ["k8scronjob"],
     "description": "CronJob with schedule, concurrencyPolicy, history limits, and embedded Job template with security best practices.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",
@@ -443,7 +443,7 @@
     ]
   },
   "Kubernetes ClusterIP Service": {
-    "prefix": ["k8ssvc", "k8ssvcclusterip"],
+    "prefix": ["k8ssvc"],
     "description": "Standard internal ClusterIP Service with named port and protocol.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",
@@ -553,7 +553,7 @@
     ]
   },
   "Kubernetes Ingress": {
-    "prefix": ["k8singress", "k8sing"],
+    "prefix": ["k8singress"],
     "description": "NGINX Ingress with TLS termination, HTTP-to-HTTPS redirect, and path-based routing.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",
@@ -634,7 +634,7 @@
     ]
   },
   "Kubernetes ConfigMap": {
-    "prefix": ["k8sconfigmap", "k8scm"],
+    "prefix": ["k8sconfigmap"],
     "description": "ConfigMap with key-value env var entries and a multi-line file entry for volume mounting.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",
@@ -754,7 +754,7 @@
     ]
   },
   "Kubernetes StorageClass": {
-    "prefix": ["k8sstorageclass", "k8ssc"],
+    "prefix": ["k8sstorageclass"],
     "description": "StorageClass with WaitForFirstConsumer binding, volume expansion enabled, and Retain reclaim policy.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",
@@ -776,7 +776,7 @@
     ]
   },
   "Kubernetes Namespace": {
-    "prefix": ["k8snamespace", "k8sns"],
+    "prefix": ["k8snamespace"],
     "description": "Namespace with recommended labels for tooling compatibility and resource tracking.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",
@@ -793,7 +793,7 @@
     ]
   },
   "Kubernetes ServiceAccount": {
-    "prefix": ["k8sserviceaccount", "k8ssa"],
+    "prefix": ["k8sserviceaccount"],
     "description": "ServiceAccount with automatic token mounting disabled and an optional image pull secret.",
     "body": [
       "# yaml-language-server: \\$schema=kubernetes",

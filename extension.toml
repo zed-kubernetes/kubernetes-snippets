@@ -1,7 +1,7 @@
-id = "zed-kubernetes"
-name = "Kubernetes"
+id = "kubernetes-snippets"
+name = "Kubernetes Snippets"
 version = "0.0.1"
 schema_version = 1
-description = "Kubernetes YAML snippets with zero-config schema validation for Zed."
-authors = ["Rajeev Rajeshuni <https://rajeshuni.com>"]
+description = "Kubernetes YAML snippets with zero-config schema validation."
+authors = ["Rajeev Rajeshuni <rajeev@rajeshuni.com>"]
 repository = "https://github.com/zed-kubernetes/zed-kubernetes"
