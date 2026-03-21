@@ -20,10 +20,10 @@ Open any `.yaml` or `.yml` file in Zed, type one of the prefixes below, and sele
 | Prefix | Resource | Highlights |
 |---|---|---|
 | `k8s-deploy` | Deployment | Rolling update strategy, all three probe types, pod anti-affinity, security context, resource limits |
-| `k8s-statefulset` | StatefulSet | Headless service ref, volumeClaimTemplates, ordered rolling updates, downward API env vars |
-| `k8s-daemonset` | DaemonSet | Node-critical priority, control-plane tolerations, node-name env var |
+| `k8s-statefulset`, `k8s-sts` | StatefulSet | Headless service ref, volumeClaimTemplates, ordered rolling updates, downward API env vars |
+| `k8s-daemonset`, `k8s-ds` | DaemonSet | Node-critical priority, control-plane tolerations, node-name env var |
 | `k8s-job` | Job | completions, parallelism, backoffLimit, ttlSecondsAfterFinished |
-| `k8s-cronjob` | CronJob | concurrencyPolicy, timeZone, startingDeadlineSeconds, history limits |
+| `k8s-cronjob`, `k8s-cj` | CronJob | concurrencyPolicy, timeZone, startingDeadlineSeconds, history limits |
 
 ### Services & Networking
 
@@ -33,25 +33,25 @@ Open any `.yaml` or `.yml` file in Zed, type one of the prefixes below, and sele
 | `k8s-svc-nodeport` | NodePort Service | externalTrafficPolicy: Local |
 | `k8s-svc-lb` | LoadBalancer Service | externalTrafficPolicy: Local, source range allowlist |
 | `k8s-svc-headless` | Headless Service | clusterIP: None, publishNotReadyAddresses for StatefulSets |
-| `k8s-ingress` | Ingress (NGINX + TLS) | SSL redirect, proxy timeouts, body-size annotations |
+| `k8s-ingress`, `k8s-ing` | Ingress (NGINX + TLS) | SSL redirect, proxy timeouts, body-size annotations |
 | `k8s-netpol` | NetworkPolicy | Default-deny with DNS + HTTPS egress allowlist |
 
 ### Config & Storage
 
 | Prefix | Resource | Highlights |
 |---|---|---|
-| `k8s-configmap` | ConfigMap | Key-value and multi-line file examples |
+| `k8s-configmap`, `k8s-cm` | ConfigMap | Key-value and multi-line file examples |
 | `k8s-secret` | Secret (Opaque) | stringData — no base64 required |
 | `k8s-secret-registry` | Secret (docker-registry) | Image pull secret |
 | `k8s-pv` | PersistentVolume | hostPath with reclaim policy |
 | `k8s-pvc` | PersistentVolumeClaim | StorageClass binding, access modes |
-| `k8s-storageclass` | StorageClass | Provisioner, reclaim policy, volume binding mode |
+| `k8s-storageclass`, `k8s-sc` | StorageClass | Provisioner, reclaim policy, volume binding mode |
 
 ### RBAC
 
 | Prefix | Resource | Highlights |
 |---|---|---|
-| `k8s-serviceaccount` | ServiceAccount | automountServiceAccountToken: false |
+| `k8s-serviceaccount`, `k8s-sa` | ServiceAccount | automountServiceAccountToken: false |
 | `k8s-role` | Role | Core API + apps group rules |
 | `k8s-rolebinding` | RoleBinding | Bound to ServiceAccount subject |
 | `k8s-clusterrole` | ClusterRole | Includes nonResourceURLs for /metrics, /healthz |
@@ -70,7 +70,7 @@ Open any `.yaml` or `.yml` file in Zed, type one of the prefixes below, and sele
 
 | Prefix | Resource | Highlights |
 |---|---|---|
-| `k8s-namespace` | Namespace | metadata.name label for NetworkPolicy selectors, team/env labels |
+| `k8s-namespace`, `k8s-ns` | Namespace | metadata.name label for NetworkPolicy selectors, team/env labels |
 
 ## Contributing
 
