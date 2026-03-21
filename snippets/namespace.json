@@ -1,0 +1,20 @@
+{
+  "Kubernetes Namespace": {
+    "prefix": "k8s-namespace",
+    "description": "Namespace with recommended labels for tooling compatibility and resource tracking.",
+    "body": [
+      "# yaml-language-server: $schema=kubernetes",
+      "apiVersion: v1",
+      "kind: Namespace",
+      "metadata:",
+      "  name: ${1:my-namespace}",
+      "  labels:",
+      "    kubernetes.io/metadata.name: ${1:my-namespace}",
+      "    app.kubernetes.io/managed-by: \"${2:helm}\"",
+      "    environment: \"${3:production}\"",
+      "    team: \"${4:platform}\"",
+      "$0"
+    ],
+    "scope": "YAML"
+  }
+}
