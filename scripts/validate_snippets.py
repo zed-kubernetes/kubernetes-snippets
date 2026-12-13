@@ -267,6 +267,49 @@ def validate_tasks():
     read_json(ROOT / "examples" / "zed" / "settings.json")
 
 
+def validate_envoy_bundle(documents):
+    """Check Envoy's ConfigMap, mount, listener, and Service wiring agree."""
+    config_map, deployment, service = documents
+    pod = deployment["spec"]["template"]
+    container = pod["spec"]["containers"][0]
+    namespace = config_map["metadata"]["namespace"]
+
+    if any(document["metadata"]["namespace"] != namespace for document in documents):
+        raise ValueError("Envoy resources must share a namespace")
+
+    volumes = pod["spec"]["volumes"]
+    config_volume = next(volume for volume in volumes if "configMap" in volume)
+
+    if config_volume["configMap"]["name"] != config_map["metadata"]["name"]:
+        raise ValueError("Envoy ConfigMap reference does not match")
+
+    mounts = container["volumeMounts"]
+
+    if not any(
+        mount["name"] == config_volume["name"] and mount["mountPath"] == "/etc/envoy"
+        for mount in mounts
+    ):
+        raise ValueError("Envoy configuration must be mounted at /etc/envoy")
+
+    labels = pod["metadata"]["labels"]
+    selectors = [deployment["spec"]["selector"]["matchLabels"], service["spec"]["selector"]]
+
+    for selector in selectors:
+        if any(labels.get(key) != value for key, value in selector.items()):
+            raise ValueError("Envoy selector does not match pod labels")
+
+    bootstrap = load_yaml(config_map["data"]["envoy.yaml"])[0]
+    listener = bootstrap["static_resources"]["listeners"][0]
+    ports = container["ports"]
+    target = service["spec"]["ports"][0]["targetPort"]
+    target_port = next((port for port in ports if port["name"] == target), None)
+
+    listener_port = listener["address"]["socket_address"]["port_value"]
+
+    if target_port is None or target_port["containerPort"] != listener_port:
+        raise ValueError("Envoy Service targetPort does not match the listener")
+
+
 def validate_catalog(version):
     """Validate every registered snippet without skipping fragments or CRDs."""
     manifest = tomllib.loads((ROOT / "extension.toml").read_text())
@@ -328,6 +371,11 @@ def validate_catalog(version):
             raise ValueError(f"{prefix}: {error}") from error
 
     validate_bundle(rendered["k8sapp"])
+    validate_envoy_bundle(rendered["k8senvoyapp"])
+
+    if rendered["k8senvoyconfig"][0] != rendered["k8senvoyapp"][0]:
+        raise ValueError("Standalone and bundled Envoy ConfigMaps must have matching defaults")
+
     validate_tasks()
 
     print(f"Validated {len(snippets)} snippets against Kubernetes {version} and pinned CRD/Kustomize schemas")

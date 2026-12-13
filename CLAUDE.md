@@ -9,6 +9,7 @@ and operator snippets with schema-aware authoring.
 - `snippets/` — YAML snippet definitions
 - `examples/zed/` — optional task and schema configuration for users to copy
 - `scripts/validate_snippets.py` — default expansion and schema validation
+- `scripts/validate_envoy.py` — native validation of the embedded Envoy bootstrap
 - `tests/` — validator regression checks
 
 ## Conventions

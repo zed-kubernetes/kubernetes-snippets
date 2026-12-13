@@ -2,7 +2,15 @@
 
 import unittest
 
-from scripts.validate_snippets import expand, load_yaml, merge_patch, unique_object
+from scripts.validate_snippets import (
+    ROOT,
+    expand,
+    load_yaml,
+    merge_patch,
+    read_json,
+    unique_object,
+    validate_envoy_bundle,
+)
 
 
 class ValidationTests(unittest.TestCase):
@@ -55,6 +63,29 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(merged["spec"]["unknownField"])
         self.assertEqual(merged["spec"]["selector"], base["spec"]["selector"])
         self.assertEqual(base["spec"]["replicas"], 1)
+
+    def envoy_bundle(self):
+        """Expand the real Envoy bundle for dependency-wiring regressions."""
+        snippets = read_json(ROOT / "snippets" / "yaml.json")
+
+        return load_yaml(expand(snippets["Envoy Standalone Application"]["body"]))
+
+    def test_envoy_bundle_rejects_wrong_config_map_reference(self):
+        """Catch a proxy that mounts a different ConfigMap than the bundle creates."""
+        documents = self.envoy_bundle()
+        pod_spec = documents[1]["spec"]["template"]["spec"]
+        pod_spec["volumes"][0]["configMap"]["name"] = "missing-config"
+
+        with self.assertRaisesRegex(ValueError, "ConfigMap reference"):
+            validate_envoy_bundle(documents)
+
+    def test_envoy_bundle_rejects_wrong_service_port(self):
+        """Catch a Service whose target never reaches the Envoy listener."""
+        documents = self.envoy_bundle()
+        documents[2]["spec"]["ports"][0]["targetPort"] = "missing-port"
+
+        with self.assertRaisesRegex(ValueError, "targetPort"):
+            validate_envoy_bundle(documents)
 
 
 if __name__ == "__main__":

@@ -188,13 +188,81 @@ ambient mode, where traffic management support differs.
 See Istio's [VirtualService reference](https://istio.io/latest/docs/reference/config/networking/virtual-service/)
 and [DestinationRule reference](https://istio.io/latest/docs/reference/config/networking/destination-rule/).
 
+## Envoy
+
+| Prefix | Resource | Highlights |
+| --- | --- | --- |
+| `k8senvoygatewayclass` | GatewayClass v1 | Envoy Gateway controller and namespaced EnvoyProxy reference |
+| `k8senvoyproxy` | EnvoyProxy v1alpha1 | Managed proxy replicas and container resources |
+| `k8senvoyclientpolicy` | ClientTrafficPolicy v1alpha1 | Downstream HTTP idle and header-receive timeouts |
+| `k8senvoybackendpolicy` | BackendTrafficPolicy v1alpha1 | Backend connect and HTTP request timeouts |
+| `k8senvoysecuritypolicy` | SecurityPolicy v1alpha1 | Explicit CORS origin/methods, credentials disabled |
+| `k8senvoyconfig` | ConfigMap | Standalone Envoy v3 HTTP bootstrap |
+| `k8senvoyapp` | ConfigMap, Deployment, Service | Complete standalone proxy with resources and security context |
+| `k8senvoyfilter` | Istio EnvoyFilter v1alpha3 | Workload-scoped inbound HTTP connection-manager idle timeout |
+
+### Envoy Gateway
+
+Install Envoy Gateway and its Gateway API/Envoy Gateway CRDs first. The extension
+resources use `gateway.envoyproxy.io/v1alpha1`; check that your installed release
+serves these APIs and supports the selected fields.
+
+Use `k8senvoyproxy` and `k8senvoygatewayclass` with matching EnvoyProxy names and
+namespaces. The defaults place EnvoyProxy in `envoy-gateway-system`, which must
+already exist. Then use `k8sgateway` with `gatewayClassName: envoy` and attach
+`k8shttproute` or `k8sgrpcroute` as appropriate. GatewayClass parameters apply to
+all Gateways using that class. For per-Gateway customization, use the Gateway
+infrastructure reference supported by your Gateway API and controller versions.
+
+The client policy targets `app-name-gateway`. Backend and security policies
+target the `app-name` HTTPRoute. Keep each policy in its target's namespace.
+Timeout values are editable examples, especially for streaming traffic.
+The CORS example allows browser access from one origin and does not configure
+authentication or authorization.
+
+See Envoy Gateway's [proxy customization](https://gateway.envoyproxy.io/docs/tasks/operations/customize-envoyproxy/)
+and [extension API reference](https://gateway.envoyproxy.io/docs/api/extension_types/).
+
+### Standalone Envoy
+
+`k8senvoyapp` runs `envoyproxy/envoy:v1.40.0` as UID/GID 101, with a read-only root
+filesystem, dropped capabilities, no API token, a mounted ConfigMap, and writable
+`/tmp`. Its ClusterIP Service exposes port 80 to the proxy listener on 10000.
+The admin interface binds to loopback port 9901 and is not exposed by the Service.
+Readiness checks whether the proxy listener accepts TCP connections, not whether
+the backend is healthy.
+
+Create the backend Service separately, for example with `k8sapp`. The default
+upstream is `app-name.default.svc.cluster.local:80`. The proxy's own Service is
+`app-name-envoy`, so it has a separate selector and name. Update the backend
+host, port, DNS suffix, and HTTP timeout for your application. This bootstrap
+uses plaintext HTTP upstream and downstream; TLS requires additional Envoy
+configuration. `k8senvoyconfig` provides just the same bootstrap ConfigMap for
+an existing Envoy deployment. ConfigMap changes require a proxy restart to load.
+
+CI extracts the embedded bootstrap and runs Envoy's native validation mode with
+the bundle's image and non-root user. This checks configuration without starting
+listeners or connecting to a backend. See Envoy's
+[static configuration guide](https://www.envoyproxy.io/docs/envoy/v1.40.0/start/quick-start/configuration-static).
+
+### Istio EnvoyFilter
+
+`k8senvoyfilter` requires Istio sidecars and selects pods labeled `app: app-name`
+in the resource's namespace. It patches an existing inbound HTTP connection
+manager, so the selected workload must actually have a matching HTTP listener.
+EnvoyFilter is tied to Istio's bundled Envoy version. Prefer higher-level Istio
+APIs when they expose the setting you need, and recheck patches when upgrading
+Istio. The standalone Envoy bootstrap check does not validate Istio's generated
+proxy configuration. See the [EnvoyFilter reference](https://istio.io/latest/docs/reference/config/networking/envoy-filter/).
+
 ## Validation and contributing
 
-CI expands all 65 snippets, checks mirrored tabstops and duplicate keys, and
+CI expands all 73 snippets, checks mirrored tabstops and duplicate keys, and
 validates Kubernetes documents against strict schemas for **1.32, 1.33, and
 1.34**. Fragments are inserted into Deployment fixtures. Operator and Gateway
 resources use pinned CRD schemas, and Kustomizations use a pinned SchemaStore
-schema. The application bundle also checks resource wiring.
+schema. Application bundles also check resource wiring. A separate CI job
+validates the embedded standalone Envoy bootstrap with its Envoy image.
 
 These are schema compatibility checks, not cluster deployment or Zed UI tests.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local commands and snippet conventions.

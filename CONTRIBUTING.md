@@ -13,6 +13,17 @@ python3 -m venv .venv
 .venv/bin/python scripts/validate_snippets.py --kubernetes-version 1.34.0
 ```
 
+For standalone Envoy changes, also run this check with Docker available:
+
+```sh
+.venv/bin/python -m scripts.validate_envoy
+```
+
+It extracts the bundle's bootstrap and validates it using the bundle's Envoy
+image and non-root identity, with a read-only filesystem, dropped capabilities,
+and container networking disabled. Docker may pull the image first. No cluster
+or credentials are required. CI runs this check in a separate job.
+
 The first schema check downloads immutable upstream schemas into
 `.cache/schemas/`. Missing schemas and download failures fail the check.
 Subsequent runs reuse the local cache. No cluster or credentials are required.
@@ -52,8 +63,9 @@ structure, not whether the controller or external dependencies exist.
 
 Validation expands all snippets, rejects duplicate JSON/YAML keys, and checks
 full resources and fragment fixtures against schemas. It also checks bundle
-wiring and the copyable task configuration. It does not run a Kubernetes cluster,
-container image, or Zed itself.
+wiring and the copyable task configuration. The main schema check does not run a
+container image. The separate Envoy check invokes configuration validation in a
+container. Neither check runs a Kubernetes cluster or Zed itself.
 
 ## Check in Zed
 
