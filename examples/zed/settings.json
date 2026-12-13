@@ -1,0 +1,15 @@
+{
+  "lsp": {
+    "yaml-language-server": {
+      "settings": {
+        "yaml": {
+          "schemas": {
+            "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/8f3a9bddccbbf525cf0ec3580f752659011e1fa8/v1.34.0-standalone-strict/all.json": ["k8s/core/**/*.yaml"],
+            "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/cert-manager.io/certificate_v1.json": ["k8s/certificates/**/*.yaml"],
+            "https://raw.githubusercontent.com/SchemaStore/schemastore/ed2015fa56957235dfea07aa4daf0ce63c903453/src/schemas/json/kustomization.json": ["**/kustomization.yaml", "**/kustomization.yml"]
+          }
+        }
+      }
+    }
+  }
+}

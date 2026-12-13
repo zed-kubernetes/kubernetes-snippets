@@ -1,0 +1,74 @@
+[
+  {
+    "label": "Kubernetes: Validate current manifest",
+    "command": "kubeconform",
+    "args": [
+      "-strict",
+      "-summary",
+      "-kubernetes-version", "1.34.0",
+      "-schema-location", "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/8f3a9bddccbbf525cf0ec3580f752659011e1fa8/{{.NormalizedKubernetesVersion}}-standalone{{.StrictSuffix}}/{{.ResourceKind}}{{.KindSuffix}}.json",
+      "-schema-location", "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json",
+      "$ZED_FILE"
+    ],
+    "save": "current"
+  },
+  {
+    "label": "Kubernetes: Show current context",
+    "command": "kubectl",
+    "args": ["config", "current-context"]
+  },
+  {
+    "label": "Kubernetes: Server dry run current manifest",
+    "command": "kubectl",
+    "args": ["apply", "--dry-run=server", "-f", "$ZED_FILE"],
+    "save": "current"
+  },
+  {
+    "label": "Kubernetes: Diff current manifest",
+    "command": "kubectl",
+    "args": ["diff", "-f", "$ZED_FILE"],
+    "save": "current"
+  },
+  {
+    "label": "Kubernetes: Describe current resource",
+    "command": "kubectl",
+    "args": ["describe", "-f", "$ZED_FILE"],
+    "save": "current"
+  },
+  {
+    "label": "Kubernetes: Follow selected workload logs",
+    "command": "kubectl",
+    "args": ["logs", "--follow", "--all-containers=true", "--tail=100", "$ZED_SELECTED_TEXT"],
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Kubernetes: Watch current workload rollout",
+    "command": "kubectl",
+    "args": ["rollout", "status", "--timeout=120s", "-f", "$ZED_FILE"],
+    "save": "current"
+  },
+  {
+    "label": "Kubernetes: List namespace events",
+    "command": "kubectl",
+    "args": ["get", "events", "--sort-by=.metadata.creationTimestamp"]
+  },
+  {
+    "label": "Kubernetes: Render Kustomize directory",
+    "command": "kubectl",
+    "args": ["kustomize", "$ZED_DIRNAME"],
+    "save": "all"
+  },
+  {
+    "label": "Kubernetes: Render Helm chart directory",
+    "command": "helm",
+    "args": ["template", "preview", "$ZED_DIRNAME"],
+    "save": "all"
+  },
+  {
+    "label": "Kubernetes: Open k9s",
+    "command": "k9s",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]
