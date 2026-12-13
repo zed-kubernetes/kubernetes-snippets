@@ -1,0 +1,32 @@
+{
+  "source_commit": "cecfcdf81786ade32b3b4759db61161966224404",
+  "snippets": {
+    "Kubernetes Deployment": "f0e8191d39e50a504e093e3b81da56e7fa898f7d564e177a1436ebb4bbef9cc2",
+    "Kubernetes StatefulSet": "ae2c8eb16819b8da8c48ef322f583d84f20726d0a57eafbe4bf20619b4a12fea",
+    "Kubernetes DaemonSet": "837fffd3711dd2981c4f50e21bc5f290349fe42e2294bec6b0cbb43f778cea28",
+    "Kubernetes Job": "c9be4976990bb0141fe29dd5e75148b2e5b0c2eb3ba1e521bf3f5a0fd2564879",
+    "Kubernetes CronJob": "f0d6358f3aa832dbf649f31863b4dbf7151d5f1ca30f99ba6d9d0c1ff514ce1a",
+    "Kubernetes ClusterIP Service": "ab547f7238484085e0752844eb8389b9af6b24c340b57e2953af86842a6e6d53",
+    "Kubernetes NodePort Service": "ddf92b706f1edad3f9aa0207cdca627231e2714d983177d8675ebf396537815b",
+    "Kubernetes LoadBalancer Service": "2ef6159d23cd70103b65e41f2310a2b0b7a9727537bf40dae87a06e2141729dd",
+    "Kubernetes Headless Service": "3b76c510ae059c28d19194f00a18b0da5074d82544f6af6958c3f291aa6b00d9",
+    "Kubernetes Ingress": "eba16cebcb0592aa74a0b6d03b2c22eedd9838ee28c86ef7ae2d2139c19d1f0b",
+    "Kubernetes NetworkPolicy": "a1c76b248e13282f32be88c9d85f2c4ad09c7daabac4f3a3d197a7a92bbf30db",
+    "Kubernetes ConfigMap": "fed8ea28fab01acd11be5f58c0ab45bc01f3c48bd99e61b599d0fb4ed6298dd8",
+    "Kubernetes Secret (Opaque)": "38c0bbb48f7c1b1bc60d937f94639190b9f96edc6f46747926c12a365327f703",
+    "Kubernetes Secret (docker-registry)": "f350f320661cf9cbda50c3bb39dbac85fe3d557545d0508d094f2d04074fda45",
+    "Kubernetes PersistentVolume": "719f8e6d6b9691798471e5dc4fe3d8f77eee7fada26d4ded057a1e1c10405365",
+    "Kubernetes PersistentVolumeClaim": "71154a43343e7f6da62a6e05121fbf9d11f973a743a436cc0dedf171789b33fe",
+    "Kubernetes StorageClass": "8645ecae77cd9898beac0c3c4ae231b479c08f56e912e91cacce2dabdb0c4cd8",
+    "Kubernetes Namespace": "c86ecf8643dd4a0d5b84bdfdf1754b818d39523bc044fe2b6ae712e24cdeef1a",
+    "Kubernetes ServiceAccount": "edd94af7e7df0c04e45fa56b28eb3f0a1caf3f61201889a3a44b91b6d33d2283",
+    "Kubernetes Role": "b3062f48f0e92ed09e7ea7961a6caed21cba4d47d30671ac0d37f3dee5f72db7",
+    "Kubernetes RoleBinding": "5e3d7c851e6b61ecc0c0ba421ef3296a62545fc2fc60c4cf6fa927066d1f8ec3",
+    "Kubernetes ClusterRole": "b31784291ced98b3ffb2f012f3c2878df5d49b016f0d09124672cb693b58050b",
+    "Kubernetes ClusterRoleBinding": "9586c8d88752863b9c28ed2fe0c1c72916ef80b8f450c42e083cf0e2240d6374",
+    "Kubernetes HorizontalPodAutoscaler": "9280192e07fc72dab96bc8d27c00764cf5ebea621e6efbd2bf321fdd6aa8ab9a",
+    "Kubernetes PodDisruptionBudget": "85c05ff2b19f526854ce1d3195237bb75702333775b84622c9ddeb1d2ef2af27",
+    "Kubernetes ResourceQuota": "2e8801c2b39d4f0f644c1968a8aa040c2c27a59131eec7747f6373018468014f",
+    "Kubernetes LimitRange": "677cd820ad8edb098458f1e649326feaddfa8b780fd5f7c5d64c8452c12ff6fe"
+  }
+}
