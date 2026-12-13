@@ -14,6 +14,8 @@ one updates the other occurrences in the same snippet expansion.
 - Use `k8sdeploy` for probes, security context, rollout strategy, and scheduling.
 - Use `k8sapp` for a complete ServiceAccount, Deployment, and Service bundle.
 - Add fragments to existing manifests without generating a new resource.
+- Use [current ecosystem snippets](docs/ecosystem.md) for Flux, Prometheus,
+  cert-manager, Traefik, Cilium, native admission policy, and KEDA.
 - Copy optional [Zed tasks and schema settings](examples/zed/README.md) for
   validation, diffs, logs, rollout checks, rendering, and k9s.
 
@@ -95,7 +97,7 @@ already exist or be created separately.
 | `k8ssvcnodeport` | NodePort Service | Local external traffic policy |
 | `k8ssvclb` | LoadBalancer Service | AWS annotation example and editable source ranges |
 | `k8ssvcheadless` | Headless Service | StatefulSet discovery |
-| `k8singress` | NGINX Ingress | TLS and controller-specific annotations |
+| `k8singress` | Legacy ingress-nginx Ingress | Existing prefix, TLS and controller-specific annotations |
 | `k8snetpol` | NetworkPolicy | Selected ingress peers and DNS/HTTPS egress ports |
 | `k8sgateway` | Gateway | HTTP listener, same-namespace routes |
 | `k8shttproute` | HTTPRoute | Host/path routing to a Service |
@@ -106,8 +108,11 @@ and an existing GatewayClass. Routes reference an existing Gateway and Service.
 The GatewayClass placeholder is implementation-specific. GRPCRoute additionally
 requires controller support. Gateway snippets do not install any of these.
 
-The Ingress example requires an NGINX-compatible controller and an existing TLS
-Secret. The LoadBalancer source range defaults to all IPv4 addresses and must
+The existing `k8singress` example targets the retired community ingress-nginx
+controller and is retained for existing users. Prefer the Gateway API or Traefik
+examples for new configurations. This retirement does not apply to all
+NGINX-based products. See the [Kubernetes announcement](https://kubernetes.io/blog/2026/03/30/kubernetes-v1-36-sneak-peek/).
+The LoadBalancer source range defaults to all IPv4 addresses and must
 be narrowed if access should be restricted. NetworkPolicy enforcement requires
 a compatible CNI. Its DNS and HTTPS egress rules allow those ports to any
 reachable destination, not a destination allowlist.
@@ -255,9 +260,26 @@ APIs when they expose the setting you need, and recheck patches when upgrading
 Istio. The standalone Envoy bootstrap check does not validate Istio's generated
 proxy configuration. See the [EnvoyFilter reference](https://istio.io/latest/docs/reference/config/networking/envoy-filter/).
 
+## Additional ecosystem coverage
+
+| Area | Prefixes |
+| --- | --- |
+| Flux Git reconciliation | `k8sfluxgitrepository`, `k8sfluxkustomization` |
+| Flux OCI Helm releases | `k8sfluxocirepository`, `k8sfluxhelmrelease` |
+| Prometheus scraping and alerts | `k8spodmonitor`, `k8sprometheusrule` |
+| Certificate issuers | `k8sissuer`, `k8sclusterissuer` |
+| Traefik routing | `k8straefikingressroute`, `k8straefikmiddleware` |
+| Cilium network policy | `k8sciliumnetworkpolicy` |
+| Native admission policy | `k8svalidatingadmissionpolicy`, `k8svalidatingadmissionpolicybinding` |
+| KEDA event-driven scaling | `k8skedascaledobject`, `k8skedatriggerauthentication` |
+
+See [ecosystem prerequisites and examples](docs/ecosystem.md) before using these
+resources. The snippets configure installed components and do not install
+controllers, create cloud identities, or provision external services.
+
 ## Validation and contributing
 
-CI expands all 73 snippets, checks mirrored tabstops and duplicate keys, and
+CI expands all 88 snippets, checks mirrored tabstops and duplicate keys, and
 validates Kubernetes documents against strict schemas for **1.32, 1.33, and
 1.34**. Fragments are inserted into Deployment fixtures. Operator and Gateway
 resources use pinned CRD schemas, and Kustomizations use a pinned SchemaStore
