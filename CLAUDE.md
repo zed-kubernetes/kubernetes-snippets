@@ -19,4 +19,5 @@ and operator snippets with schema-aware authoring.
 - Fragments and partial patches omit the schema header and document their insertion context
 - Snippets should include production-hardened defaults (resource limits, security contexts, probes where applicable)
 - Use tabstops with mirrored cursors so shared values (e.g. app name) are typed once
-- Preserve existing prefixes, document prerequisites, and run the checks in CONTRIBUTING.md
+- Preserve complete existing snippet definitions. Revised behavior requires a new prefix.
+- Document prerequisites and run the checks in CONTRIBUTING.md, including the compatibility baseline.

@@ -11,7 +11,7 @@ Use Tab to move between fields. Shared names and labels are linked, so editing
 one updates the other occurrences in the same snippet expansion.
 
 - Start small with `k8sdeployminimal`.
-- Use `k8sdeploy` for probes, security context, rollout strategy, and scheduling.
+- Use `k8sdeployhttp` for a detailed HTTP example with probes and security context.
 - Use `k8sapp` for a complete ServiceAccount, Deployment, and Service bundle.
 - Add fragments to existing manifests without generating a new resource.
 - Use [current ecosystem snippets](docs/ecosystem.md) for Flux, Prometheus,
@@ -28,29 +28,43 @@ These are editable starting points. Review image versions, paths, identities,
 permissions, storage, and controller prerequisites for your environment.
 Schema validation does not prove a workload will start or be reachable.
 
+All 27 original snippets retain their exact prefixes, descriptions, tabstops,
+and bodies. Revised workload examples use new prefixes so existing users keep
+the same expansions.
+
 ## Workloads and complete applications
 
 | Prefix | Resource | Highlights |
 | --- | --- | --- |
 | `k8sdeployminimal` | Minimal Deployment | Non-root HTTP image on 8080, resource requests, memory limit |
 | `k8sdeploy` | Detailed Deployment | All three probe types, security context, rolling update, topology spread |
+| `k8sdeployhttp` | HTTP Deployment | Non-root HTTP image, matching port/probes, no registry Secret dependency |
 | `k8sapp` | Application bundle | ServiceAccount, detailed Deployment, and Service with matching references |
 | `k8sstatefulset` | StatefulSet | Headless Service reference, PVC template, probes, downward API |
+| `k8sstatefulsethttp` | HTTP StatefulSet | Non-root HTTP example, PVC template, no application ServiceAccount dependency |
 | `k8sdaemonset` | DaemonSet | Rolling updates, probes, resources, node-name environment variable |
+| `k8sdaemonsethttp` | HTTP DaemonSet | Non-root HTTP example without system-critical priority or control-plane tolerations |
 | `k8sjob` | Job | Parallelism, backoff, deadline, TTL cleanup |
 | `k8scronjob` | CronJob | Time zone, concurrency policy, deadlines, history limits |
 
-The HTTP workload examples use `nginxinc/nginx-unprivileged:1.28-alpine`, port
-8080, and `/` probe paths. The detailed examples use UID/GID 101 and a writable
-`/tmp` volume with a read-only root filesystem. Adapt these fields together
-when changing the image. Standalone workloads do not require an application
-ServiceAccount or registry Secret. The bundle creates its own ServiceAccount
-and disables API token mounting.
+The new `k8sdeployhttp`, `k8sstatefulsethttp`, `k8sdaemonsethttp`, and `k8sapp`
+examples use `nginxinc/nginx-unprivileged:1.28-alpine`, port 8080, and `/` probe
+paths. These detailed examples use UID 101 and a read-only root filesystem.
+The HTTP variants include a writable `/tmp` volume. Adapt the
+image, identity, ports, probes, and writable paths together when changing them.
+The new standalone variants do not require an application ServiceAccount or
+registry Secret. The bundle creates its own ServiceAccount and disables API
+token mounting.
 
-The StatefulSet still requires a matching headless Service and a suitable
+The original workload prefixes keep their previous image, identity, probes,
+ServiceAccount references, and other defaults. The original `k8sdeploy` still
+references `regcred`; `k8sserviceaccount` also retains its registry Secret
+reference. Configure those dependencies when using the original examples.
+
+Both StatefulSet variants require a matching headless Service and a suitable
 StorageClass. Use `k8ssvcheadless` and customize the PVC template for your cluster.
-DaemonSets do not request system-critical priority or control-plane placement
-by default. Add those explicitly when required by an infrastructure component.
+The original `k8sdaemonset` keeps system-critical priority and control-plane
+tolerations. The new `k8sdaemonsethttp` omits them.
 
 ## Reusable fragments
 
@@ -279,12 +293,14 @@ controllers, create cloud identities, or provision external services.
 
 ## Validation and contributing
 
-CI expands all 88 snippets, checks mirrored tabstops and duplicate keys, and
+CI expands all 91 snippets, checks mirrored tabstops and duplicate keys, and
 validates Kubernetes documents against strict schemas for **1.32, 1.33, and
 1.34**. Fragments are inserted into Deployment fixtures. Operator and Gateway
 resources use pinned CRD schemas, and Kustomizations use a pinned SchemaStore
 schema. Application bundles also check resource wiring. A separate CI job
 validates the embedded standalone Envoy bootstrap with its Envoy image.
+A compatibility check protects the complete definitions of the 27 original
+snippets against a recorded baseline.
 
 These are schema compatibility checks, not cluster deployment or Zed UI tests.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local commands and snippet conventions.

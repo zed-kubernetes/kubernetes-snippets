@@ -1,5 +1,7 @@
 """Cover snippet-expansion and YAML failures that can hide invalid manifests."""
 
+import hashlib
+import json
 import unittest
 
 from scripts.validate_snippets import (
@@ -15,6 +17,28 @@ from scripts.validate_snippets import (
 
 class ValidationTests(unittest.TestCase):
     """Keep escaping, mirrored defaults, and duplicate-field checks reliable."""
+
+    def test_existing_snippets_remain_unchanged(self):
+        """Protect the original prefixes, descriptions, and expansions used by existing users."""
+        baseline = read_json(ROOT / "tests" / "fixtures" / "existing-snippets.json")
+        snippets = read_json(ROOT / "snippets" / "yaml.json")
+
+        for name, expected in baseline["snippets"].items():
+            with self.subTest(snippet=name):
+                self.assertIn(name, snippets)
+
+                encoded = json.dumps(
+                    snippets[name],
+                    sort_keys=True,
+                    ensure_ascii=False,
+                ).encode()
+                actual = hashlib.sha256(encoded).hexdigest()
+
+                self.assertEqual(
+                    actual,
+                    expected,
+                    "Use a new prefix instead of changing an existing snippet",
+                )
 
     def test_schema_header_and_mirrored_name_survive_expansion(self):
         """Preserve a literal schema dollar sign and linked resource names."""

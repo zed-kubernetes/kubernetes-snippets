@@ -39,8 +39,11 @@ structure, not whether the controller or external dependencies exist.
 
 ## Snippet conventions
 
-- Use a unique lowercase `k8s<name>` prefix without punctuation. Preserve
-  existing prefixes when improving a snippet.
+- Use a unique lowercase `k8s<name>` prefix without punctuation. Existing
+  snippets must keep their complete definitions, including prefixes,
+  descriptions, tabstops, and bodies. Put revised behavior under a new prefix.
+  `tests/fixtures/existing-snippets.json` records the 27 original definitions'
+  hashes and source commit. Do not change the baseline to accommodate an edit.
 - Put definitions in `snippets/yaml.json` with a description and a body array.
 - Use `${1:default}` numbered placeholders with consecutive indices. Repeat the
   same placeholder and default when fields must stay linked. End with `$0`.
