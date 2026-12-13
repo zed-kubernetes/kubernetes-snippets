@@ -2,6 +2,7 @@ name: Validate snippets
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:

@@ -22,6 +22,11 @@ SCHEMA_ROOT = (
     "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/"
     f"{KUBERNETES_SCHEMA_REVISION}"
 )
+SCHEMA_REVISIONS = {
+    "yannh/kubernetes-json-schema": KUBERNETES_SCHEMA_REVISION,
+    "datreeio/CRDs-catalog": "d2e317b7e8745be8edec578f8fab731be1a4a345",
+    "SchemaStore/schemastore": "ed2015fa56957235dfea07aa4daf0ce63c903453",
+}
 TOKEN = re.compile(r"\\([$}\\])|\$\{(\d+):([^{}]*)\}|\$(\d+)")
 MODEL = "# yaml-language-server: $schema="
 
@@ -216,9 +221,16 @@ def fragment_fixture(prefix, rendered):
         pod_spec["tolerations"] = fragment
     else:
         volume_type = next(
-            name for name in VOLUME_TYPES
-            if prefix in (f"k8svolume{name}", f"k8smount{name}")
+            (
+                name for name in VOLUME_TYPES
+                if prefix in (f"k8svolume{name}", f"k8smount{name}")
+            ),
+            None,
         )
+
+        if volume_type is None:
+            raise ValueError(f"{prefix}: fragment has no registered insertion point")
+
         pod_spec["volumes"] = rendered[f"k8svolume{volume_type}"][0]
         container["volumeMounts"] = rendered[f"k8smount{volume_type}"][0]
 
@@ -250,6 +262,16 @@ def validate_bundle(documents):
         raise ValueError("Bundle Service targetPort does not match a container port")
 
 
+def validate_schema_revisions(text, context):
+    """Reject schema URLs whose revisions differ from the catalog's shared pins."""
+    for repository, revision in SCHEMA_REVISIONS.items():
+        pattern = rf"https://raw\.githubusercontent\.com/{re.escape(repository)}/([^/\s\"]+)"
+
+        for actual in re.findall(pattern, text):
+            if actual != revision:
+                raise ValueError(f"{context}: {repository} schema revision must be {revision}")
+
+
 def validate_tasks():
     """Check the copyable Zed task configuration has unique labels and commands."""
     tasks = read_json(ROOT / "examples" / "zed" / "tasks.json")
@@ -264,7 +286,10 @@ def validate_tasks():
         if not all(isinstance(argument, str) for argument in task.get("args", [])):
             raise ValueError(f"{task['label']}: task arguments must be strings")
 
-    read_json(ROOT / "examples" / "zed" / "settings.json")
+    settings = read_json(ROOT / "examples" / "zed" / "settings.json")
+
+    for name, configuration in (("tasks.json", tasks), ("settings.json", settings)):
+        validate_schema_revisions(json.dumps(configuration), name)
 
 
 def validate_envoy_bundle(documents):
@@ -336,6 +361,7 @@ def validate_catalog(version):
         try:
             source = expand(snippet["body"])
             documents = load_yaml(source)
+            validate_schema_revisions(source, prefix)
         except (ValueError, yaml.YAMLError) as error:
             raise ValueError(f"{prefix}: {error}") from error
 
@@ -369,6 +395,12 @@ def validate_catalog(version):
 
         except (ValueError, KeyError, StopIteration) as error:
             raise ValueError(f"{prefix}: {error}") from error
+
+    deployment = copy.deepcopy(rendered["k8sapp"][1])
+    deployment["spec"]["template"]["spec"].pop("serviceAccountName", None)
+
+    if deployment != rendered["k8sdeployhttp"][0]:
+        raise ValueError("Standalone and bundled HTTP Deployments must have matching defaults")
 
     validate_bundle(rendered["k8sapp"])
     validate_envoy_bundle(rendered["k8senvoyapp"])
