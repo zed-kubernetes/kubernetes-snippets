@@ -1722,6 +1722,51 @@
       "$0"
     ]
   },
+  "Istio VirtualService": {
+    "prefix": "k8svirtualservice",
+    "description": "Istio v1 mesh HTTP routing. Requires Istio sidecars and an existing backend Service.",
+    "body": [
+      "# yaml-language-server: \\$schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/networking.istio.io/virtualservice_v1.json",
+      "apiVersion: networking.istio.io/v1",
+      "kind: VirtualService",
+      "metadata:",
+      "  name: ${1:app-name}",
+      "  namespace: ${2:default}",
+      "spec:",
+      "  hosts:",
+      "  - ${1:app-name}.${2:default}.svc.cluster.local",
+      "  gateways:",
+      "  - mesh",
+      "  http:",
+      "  - match:",
+      "    - uri:",
+      "        prefix: ${3:/}",
+      "    route:",
+      "    - destination:",
+      "        host: ${1:app-name}.${2:default}.svc.cluster.local",
+      "        port:",
+      "          number: ${4:80}",
+      "$0"
+    ]
+  },
+  "Istio DestinationRule": {
+    "prefix": "k8sdestinationrule",
+    "description": "Istio v1 backend load balancing. Requires Istio sidecars and an existing backend Service.",
+    "body": [
+      "# yaml-language-server: \\$schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/networking.istio.io/destinationrule_v1.json",
+      "apiVersion: networking.istio.io/v1",
+      "kind: DestinationRule",
+      "metadata:",
+      "  name: ${1:app-name}",
+      "  namespace: ${2:default}",
+      "spec:",
+      "  host: ${1:app-name}.${2:default}.svc.cluster.local",
+      "  trafficPolicy:",
+      "    loadBalancer:",
+      "      simple: LEAST_REQUEST",
+      "$0"
+    ]
+  },
   "Kubernetes Pod Security Namespace": {
     "prefix": "k8spodsecurity",
     "description": "Namespace with restricted Pod Security Admission pinned to v1.32.",

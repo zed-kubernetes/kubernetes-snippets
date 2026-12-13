@@ -169,14 +169,28 @@ directory. Patches are partial resources and should be validated after rendering
 | `k8sservicemonitor` | Prometheus `ServiceMonitor` v1 | Prometheus Operator, matching discovery labels, Service with named metrics port |
 | `k8sargocdapp` | Argo CD `Application` v1alpha1 | Argo CD, repository access, project/destination permissions |
 | `k8sexternalsecret` | External Secrets `ExternalSecret` v1 | Controller and a configured namespaced SecretStore |
+| `k8svirtualservice` | Istio `VirtualService` v1 | Istio sidecar mesh and an existing backend Service |
+| `k8sdestinationrule` | Istio `DestinationRule` v1 | Istio sidecar mesh and an existing backend Service |
 
 Argo CD sync is manual by default. The examples do not install controllers,
 create external credentials, or grant repository access. Use schema URLs that
 match the API versions served by your installed controllers.
 
+The Istio snippets use `networking.istio.io/v1` and target sidecar mode.
+`k8svirtualservice` routes mesh HTTP traffic to a Service, and
+`k8sdestinationrule` configures least-request load balancing for that same host.
+Use the same application name and namespace in both expansions. The port is the
+Service port, not the container port. Adjust `svc.cluster.local` for clusters
+with a different DNS domain. No ingress Gateway, traffic subset, TLS override,
+or automatic retry policy is assumed. These templates are not intended for
+ambient mode, where traffic management support differs.
+
+See Istio's [VirtualService reference](https://istio.io/latest/docs/reference/config/networking/virtual-service/)
+and [DestinationRule reference](https://istio.io/latest/docs/reference/config/networking/destination-rule/).
+
 ## Validation and contributing
 
-CI expands all 63 snippets, checks mirrored tabstops and duplicate keys, and
+CI expands all 65 snippets, checks mirrored tabstops and duplicate keys, and
 validates Kubernetes documents against strict schemas for **1.32, 1.33, and
 1.34**. Fragments are inserted into Deployment fixtures. Operator and Gateway
 resources use pinned CRD schemas, and Kustomizations use a pinned SchemaStore
